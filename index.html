@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="달력, 일정, 가계부, 투자 및 오늘 주요 주식 이슈를 직관적으로 관리할 수 있는 프리미엄 개인 자산 및 일정 플래너">
+    
+    <!-- Open Graph (KakaoTalk / Social Share Preview) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Smart Rich Planner - 개인 자산 및 일정 통합 플래너">
+    <meta property="og:description" content="달력, 일정, 가계부, 주식 및 투자를 직관적으로 관리할 수 있는 스마트 개인 자산 관리 플랫폼">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?q=80&w=600&auto=format&fit=crop">
+    <meta property="og:url" content="https://yourdomain.github.io/app/">
+
+    <title>Smart Rich Planner - 자산 및 일정 통합 관리 대시보드</title>
+    <!-- Google Fonts: Outfit (English numbers/titles) & Inter/Noto Sans KR for Korean -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for clean, modern iconography -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js for premium financial charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 1. Header Area -->
+        <header class="app-header">
+            <div class="header-logo">
+                <div class="logo-icon">
+                    <i data-lucide="trending-up"></i>
+                </div>
+                <h1>Smart Rich Planner</h1>
+            </div>
+            
+            <div class="today-quote-container">
+                <i data-lucide="heart"></i>
+                <span id="today-quote-text">오늘도 긍정의 에너지를 안고 힘차게 시작해 봐요! ✨</span>
+            </div>
+
+            <div class="header-controls">
+                <!-- User Session Badge -->
+                <div class="user-session-badge" id="user-session-display" style="display: none; background: var(--bg-card); border: 1px solid var(--border-color); padding: 8px 16px; border-radius: 9999px; align-items: center; gap: 8px; font-size: 0.875rem; font-weight: 700; color: var(--color-accent);">
+                    <i data-lucide="user" style="width: 16px; height: 16px;"></i>
+                    <span id="user-name-text">사용자님</span>
+                </div>
+                <div class="current-time-badge" id="current-time-display">
+                    <i data-lucide="clock"></i>
+                    <span id="time-text">2026. 06. 30</span>
+                </div>
+                <!-- Share Link Button -->
+                <button id="share-link-btn" class="icon-btn" aria-label="공유하기" title="카카오톡/링크 공유하기" style="color: var(--color-investment); display: flex; align-items: center; justify-content: center; background: var(--bg-card); border: 1px solid var(--border-color); width: 40px; height: 40px; border-radius: 12px; cursor: pointer; transition: all 0.2s ease;">
+                    <i data-lucide="share-2" style="width: 18px; height: 18px;"></i>
+                </button>
+                <button id="theme-toggle-btn" class="icon-btn" aria-label="테마 전환">
+                    <i data-lucide="sun" class="sun-icon"></i>
+                    <i data-lucide="moon" class="moon-icon"></i>
+                </button>
+                <!-- Logout Button -->
+                <button id="logout-btn" class="icon-btn" aria-label="로그아웃" title="로그아웃" style="color: var(--color-expense); display: flex; align-items: center; justify-content: center; background: var(--bg-card); border: 1px solid var(--border-color); width: 40px; height: 40px; border-radius: 12px; cursor: pointer; transition: all 0.2s ease;">
+                    <i data-lucide="log-out" style="width: 18px; height: 18px;"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- 1.2 Navigation Tabs -->
+        <nav class="app-navigation">
+            <button class="nav-tab active" data-tab="dashboard">
+                <i data-lucide="layout-dashboard"></i>
+                <span>대시보드 플래너</span>
+            </button>
+            <button class="nav-tab" data-tab="diary">
+                <i data-lucide="book-open"></i>
+                <span>일기 및 메모</span>
+            </button>
+            <button class="nav-tab" data-tab="invest">
+                <i data-lucide="line-chart"></i>
+                <span>투자현황</span>
+            </button>
+        </nav>
+
+        <!-- Tab Contents Wrapper -->
+        <div id="dashboard-tab-content" class="tab-content active">
+            <!-- 1.5 Invested Stock Portfolio Bar -->
+            <section class="portfolio-container card">
+            <div class="portfolio-header">
+                <div class="card-title">
+                    <i data-lucide="briefcase" class="accent-color-4"></i>
+                    <h2>나의 보유 주식 현황</h2>
+                </div>
+                <div class="portfolio-total-summary">
+                    <span>총 매수: <strong id="portfolio-total-buy">0원</strong></span>
+                    <span>총 평가: <strong id="portfolio-total-eval">0원</strong></span>
+                    <span>총 손익: <strong id="portfolio-total-profit">0원 (0.00%)</strong></span>
+                </div>
+            </div>
+            <div class="portfolio-body-layout">
+                <div class="portfolio-grid" id="portfolio-stock-list">
+                    <!-- Injected dynamically by JS -->
+                </div>
+                <div class="portfolio-ai-container">
+                    <!-- Card 1: Stock Price AI Advice -->
+                    <div class="portfolio-ai-card">
+                        <div class="ai-header">
+                            <i data-lucide="brain-circuit" class="accent-color-2"></i>
+                            <span>AI & 전문가 주식 투자 조언</span>
+                        </div>
+                        <p class="ai-advice" id="portfolio-ai-advice-text">
+                            주식 가격 변동 분석 중...
+                        </p>
+                    </div>
+                    <!-- Card 2: Asset & Debt AI Advice -->
+                    <div class="portfolio-ai-card finance-advice">
+                        <div class="ai-header">
+                            <i data-lucide="trending-up" class="accent-color-3"></i>
+                            <span>AI 자산 및 대출 재무 진단</span>
+                        </div>
+                        <p class="ai-advice" id="portfolio-finance-advice-text">
+                            자산 대비 대출 상환 의견 분석 중...
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Main Dashboard Grid -->
+        <main class="app-grid">
+            
+            <!-- Left Column: Stocks & Financial Summary -->
+            <aside class="sidebar-left">
+                <!-- 오늘의 주식 이슈 Top 3 -->
+                <section class="card stock-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i data-lucide="line-chart" class="accent-color"></i>
+                            <h2>오늘의 주식 이슈 Top 3</h2>
+                        </div>
+                        <span class="live-indicator"><span class="dot"></span>LIVE</span>
+                    </div>
+                    <div class="stock-list" id="stock-issues-list">
+                        <!-- Dynamic Stock Items will be injected here by JS -->
+                        <div class="skeleton-loader" style="height: 80px;"></div>
+                        <div class="skeleton-loader" style="height: 80px;"></div>
+                        <div class="skeleton-loader" style="height: 80px;"></div>
+                    </div>
+                </section>
+
+                <!-- 삼성전자 & SK하이닉스 주요 뉴스 -->
+                <section class="card news-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i data-lucide="newspaper" class="accent-color-3"></i>
+                            <h2>오늘의 분야별 주요 뉴스</h2>
+                        </div>
+                    </div>
+                    <div class="news-list" id="general-news-list">
+                        <!-- Injected dynamically by JS -->
+                    </div>
+                </section>
+
+                <!-- 오늘 & 주간 날씨 예보 카드 -->
+                <section class="card weather-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i data-lucide="cloud-sun" class="accent-color-3"></i>
+                            <h2>오늘 & 주간 날씨 예보</h2>
+                        </div>
+                    </div>
+                    <div class="weather-content">
+                        <!-- Today's Weather -->
+                        <div class="weather-today">
+                            <div class="weather-today-main">
+                                <div class="weather-icon-large">
+                                    <i data-lucide="sun" id="today-weather-icon" class="weather-icon-glowing"></i>
+                                </div>
+                                <div class="weather-temp-block">
+                                    <span class="current-temp" id="today-temp">24°C</span>
+                                    <span class="weather-desc" id="today-weather-desc">맑은 하늘</span>
+                                </div>
+                            </div>
+                            <div class="weather-today-details">
+                                <div class="w-detail-item">
+                                    <span>습도</span>
+                                    <strong id="today-humidity">60%</strong>
+                                </div>
+                                <div class="w-detail-item">
+                                    <span>풍속</span>
+                                    <strong id="today-wind">2.4 m/s</strong>
+                                </div>
+                                <div class="w-detail-item">
+                                    <span>강수확률</span>
+                                    <strong id="today-rain-prob">10%</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Divider -->
+                        <div class="weather-divider"></div>
+
+                        <!-- Weekly Forecast -->
+                        <div class="weather-weekly" id="weekly-forecast-container">
+                            <!-- Injected dynamically by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 가계부 자산 상태 요약 -->
+                <section class="card finance-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i data-lucide="pie-chart" class="accent-color-2"></i>
+                            <h2>이달의 재정 브리핑</h2>
+                        </div>
+                    </div>
+                    
+                    <!-- Budget Progress Bar -->
+                    <div class="budget-progress-section">
+                        <div class="budget-label-row">
+                            <span>예산 대비 지출</span>
+                            <span id="budget-percentage-text">0%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="budget-progress-fill" style="width: 0%"></div>
+                        </div>
+                        <div class="budget-value-row">
+                            <span id="actual-expense-text">0원</span>
+                            <span id="total-budget-text">목표 예산: 1,500,000원</span>
+                        </div>
+                    </div>
+
+                    <!-- Chart Container -->
+                    <div class="chart-container">
+                        <canvas id="financeDoughnutChart"></canvas>
+                    </div>
+
+                    <!-- Investment/Recurring details list -->
+                    <div class="finance-mini-details">
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <span class="indicator-dot recurring"></span>
+                                <span>정기 지출</span>
+                            </div>
+                            <span class="detail-value" id="total-recurring-text">0원</span>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <span class="indicator-dot investment"></span>
+                                <span>투자/저축</span>
+                            </div>
+                            <span class="detail-value" id="total-investment-text">0원</span>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- Center Column: Monthly Calendar (Main) -->
+            <section class="main-content">
+                <div class="card calendar-card">
+                    <!-- Calendar Header (Month Switcher) -->
+                    <div class="calendar-header-nav">
+                        <div class="calendar-nav-title">
+                            <button id="prev-month-btn" class="nav-arrow-btn" aria-label="이전 달">
+                                <i data-lucide="chevron-left"></i>
+                            </button>
+                            <h2 id="calendar-current-month-year">2026년 6월</h2>
+                            <button id="next-month-btn" class="nav-arrow-btn" aria-label="다음 달">
+                                <i data-lucide="chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="calendar-quick-actions">
+                            <button id="today-btn" class="btn btn-secondary">오늘</button>
+                        </div>
+                    </div>
+
+                    <!-- 이번 달 요약 Bar (주요일정 & 운동시간 좌우 분할) -->
+                    <div class="monthly-summary-container">
+                        <!-- Left: Major Schedules -->
+                        <div class="monthly-major-schedules-bar">
+                            <div class="major-schedules-title">
+                                <i data-lucide="star" class="accent-color-3"></i>
+                                <span>주요 일정:</span>
+                            </div>
+                            <div class="major-schedules-list" id="calendar-major-schedules-list">
+                                <!-- Injected dynamically by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Right: Total Exercise Time -->
+                        <div class="monthly-exercise-bar">
+                            <div class="exercise-title">
+                                <i data-lucide="activity" class="accent-color"></i>
+                                <span>이번 달 총 운동 시간:</span>
+                            </div>
+                            <strong class="exercise-value" id="calendar-total-exercise-text">0시간 0분</strong>
+                        </div>
+                    </div>
+
+                    <!-- Calendar Grid Wrapper -->
+                    <div class="calendar-grid-container">
+                        <!-- Weekdays Row -->
+                        <div class="calendar-weekdays">
+                            <div class="weekday sun">일</div>
+                            <div class="weekday">월</div>
+                            <div class="weekday">화</div>
+                            <div class="weekday">수</div>
+                            <div class="weekday">목</div>
+                            <div class="weekday">금</div>
+                            <div class="weekday sat">토</div>
+                        </div>
+                        <!-- Calendar Days Grid -->
+                        <div class="calendar-days" id="calendar-days-grid">
+                            <!-- Injected by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Summary Bar -->
+                <div class="quick-stats-row">
+                    <div class="stat-card income">
+                        <div class="stat-icon-wrapper">
+                            <i data-lucide="arrow-down-left"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">총 수입</span>
+                            <span class="stat-value" id="total-income-value">0원</span>
+                        </div>
+                    </div>
+                    <div class="stat-card expense">
+                        <div class="stat-icon-wrapper">
+                            <i data-lucide="arrow-up-right"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">총 지출</span>
+                            <span class="stat-value" id="total-expense-value">0원</span>
+                        </div>
+                    </div>
+                    <div class="stat-card balance">
+                        <div class="stat-icon-wrapper">
+                            <i data-lucide="wallet"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">순 저축액</span>
+                            <span class="stat-value" id="net-savings-value">0원</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Selected Day Details & Inputs -->
+            <aside class="sidebar-right">
+                <!-- 선택된 날짜 상세 타임라인 -->
+                <section class="card timeline-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i data-lucide="calendar-check" class="accent-color-3"></i>
+                            <h2 id="selected-date-title">6월 30일 (오늘)</h2>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-empty-state" id="timeline-empty">
+                        <i data-lucide="sparkles"></i>
+                        <p>선택한 날짜에 등록된 일정이 없습니다.</p>
+                        <span>아래 버튼을 눌러 첫 일정을 등록해 보세요!</span>
+                    </div>
+
+                    <div class="timeline-list" id="timeline-list-container" style="display: none;">
+                        <!-- Injected by JavaScript -->
+                    </div>
+
+                    <button id="open-add-event-btn" class="btn btn-primary btn-full-width">
+                        <i data-lucide="plus"></i> 새 일정 및 거래 추가
+                    </button>
+                </section>
+
+                <!-- 자산 및 예산 설정 카드 -->
+                <section class="card quick-settings-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i data-lucide="settings" class="accent-color-4"></i>
+                            <h2>자산 및 예산 설정</h2>
+                        </div>
+                    </div>
+                    <div class="settings-content">
+                        <!-- Budget -->
+                        <div class="input-group">
+                            <label for="monthly-budget-input">이번 달 목표 예산 (원)</label>
+                            <div class="input-with-btn">
+                                <input type="number" id="monthly-budget-input" value="1500000" min="0" step="10000">
+                                <button id="update-budget-btn" class="btn btn-secondary btn-sm">설정</button>
+                            </div>
+                        </div>
+                        <!-- Total Assets -->
+                        <div class="input-group">
+                            <label for="total-assets-input">나의 총 자산 (원)</label>
+                            <div class="input-with-btn">
+                                <input type="number" id="total-assets-input" value="50000000" min="0" step="1000000">
+                                <button id="update-assets-btn" class="btn btn-secondary btn-sm">설정</button>
+                            </div>
+                        </div>
+                        <!-- Total Loans -->
+                        <div class="input-group">
+                            <label for="total-loans-input">나의 대출 금액 (원)</label>
+                            <div class="input-with-btn">
+                                <input type="number" id="total-loans-input" value="20000000" min="0" step="1000000">
+                                <button id="update-loans-btn" class="btn btn-secondary btn-sm">설정</button>
+                            </div>
+                        </div>
+
+                        <!-- Reset Data Button -->
+                        <div style="margin-top: 12px; border-top: 1px dashed var(--border-color); padding-top: 12px;">
+                            <button id="reset-all-data-btn" class="btn btn-secondary btn-sm btn-full-width" style="color: var(--color-expense); border-color: rgba(227,192,192,0.3); gap: 6px;">
+                                <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+                                <span>예시 내역 비우고 내 정보로 새로 시작하기</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+        </main>
+        </div> <!-- End of dashboard-tab-content -->
+
+        <!-- 2.5 Diary & Memo Content View -->
+        <div id="diary-tab-content" class="tab-content" style="display: none;">
+            <div class="diary-layout">
+                <!-- Left: Diary List Sidebar -->
+                <aside class="diary-sidebar card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i data-lucide="book-heart" class="accent-color-2"></i>
+                            <h2>나의 일기 & 메모 목록</h2>
+                        </div>
+                    </div>
+                    <div class="diary-search-bar">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="diary-search-input" placeholder="제목이나 내용 검색...">
+                    </div>
+                    <div class="diary-list" id="diary-items-list">
+                        <!-- Injected dynamically by JS -->
+                    </div>
+                </aside>
+
+                <!-- Right: Diary Entry Form & Detail Viewer -->
+                <main class="diary-main-panel card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i data-lucide="edit-3" class="accent-color-4"></i>
+                            <h2 id="diary-editor-title">오늘의 일기 쓰기</h2>
+                        </div>
+                        <button id="new-diary-btn" class="btn btn-secondary btn-sm">
+                            <i data-lucide="plus"></i> 새 일기 작성
+                        </button>
+                    </div>
+                    <form id="diary-form" class="diary-form">
+                        <input type="hidden" id="diary-id-input">
+                        <div class="diary-form-row">
+                            <div class="form-group diary-date-group">
+                                <label for="diary-date-input">날짜</label>
+                                <input type="date" id="diary-date-input" required>
+                            </div>
+                            <div class="form-group diary-mood-group">
+                                <label>오늘의 기분</label>
+                                <div class="mood-selector">
+                                    <label class="mood-option" title="맑음/웃음">
+                                        <input type="radio" name="diaryMood" value="smile" checked>
+                                        <span class="mood-emoji">😊</span>
+                                    </label>
+                                    <label class="mood-option" title="행복">
+                                        <input type="radio" name="diaryMood" value="happy">
+                                        <span class="mood-emoji">🥰</span>
+                                    </label>
+                                    <label class="mood-option" title="보통">
+                                        <input type="radio" name="diaryMood" value="neutral">
+                                        <span class="mood-emoji">😐</span>
+                                    </label>
+                                    <label class="mood-option" title="슬픔">
+                                        <input type="radio" name="diaryMood" value="sad">
+                                        <span class="mood-emoji">😢</span>
+                                    </label>
+                                    <label class="mood-option" title="피곤/지침">
+                                        <input type="radio" name="diaryMood" value="tired">
+                                        <span class="mood-emoji">🥱</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="diary-title-input">제목</label>
+                            <input type="text" id="diary-title-input" placeholder="오늘 하루를 한 줄로 요약해 보세요..." required>
+                        </div>
+                        <div class="form-group diary-content-group">
+                            <label for="diary-content-input">내용</label>
+                            <textarea id="diary-content-input" placeholder="오늘 어떤 일이 있었나요? 자유롭게 일기나 메모를 적어보세요..." required></textarea>
+                        </div>
+                        <div class="diary-form-footer">
+                            <button type="button" id="delete-diary-detail-btn" class="btn btn-secondary" style="display: none; color: var(--color-expense); border-color: rgba(227,192,192,0.3);">
+                                <i data-lucide="trash-2"></i> 삭제하기
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i data-lucide="save"></i> 저장하기
+                            </button>
+                        </div>
+                    </form>
+                </main>
+            </div>
+        </div>
+
+        <!-- 2.8 Investment Status View -->
+        <div id="invest-tab-content" class="tab-content" style="display: none;">
+            <div class="invest-layout">
+                <!-- Top: Profit/Loss Chart Card -->
+                <section class="card invest-chart-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i data-lucide="trending-up" class="accent-color-2"></i>
+                            <h2>2026년도 투자현황 손익내역</h2>
+                        </div>
+                        <div class="invest-profit-badge-container">
+                            <span class="profit-badge" id="invest-total-profit-badge">누적 손익: +0원 (0.0%)</span>
+                        </div>
+                    </div>
+                    <div class="invest-chart-container">
+                        <canvas id="investProfitChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Bottom: Popular Top 10 Stocks Table Card -->
+                <section class="card top-stocks-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i data-lucide="award" class="accent-color"></i>
+                            <h2>현재 인기주식 Top 10</h2>
+                        </div>
+                        <span class="live-indicator"><span class="dot"></span>REAL-TIME</span>
+                    </div>
+                    <div class="top-stocks-table-wrapper">
+                        <table class="top-stocks-table">
+                            <thead>
+                                <tr>
+                                    <th>순위</th>
+                                    <th>종목명</th>
+                                    <th>코드</th>
+                                    <th style="text-align: right;">현재가</th>
+                                    <th style="text-align: right;">등락률</th>
+                                    <th style="text-align: right;">거래량</th>
+                                </tr>
+                            </thead>
+                            <tbody id="top-stocks-table-body">
+                                <!-- Injected dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- 3. Add/Edit Event Modal -->
+        <div class="modal-overlay" id="event-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">새 내역 기록하기</h3>
+                    <button class="close-btn" id="close-modal-btn" aria-label="닫기">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+                <form id="event-form">
+                    <!-- Event Type Selector Tabs -->
+                    <div class="type-selector">
+                        <label class="type-tab schedule active">
+                            <input type="radio" name="eventType" value="schedule" checked>
+                            <i data-lucide="calendar"></i>
+                            <span>일정</span>
+                        </label>
+                        <label class="type-tab income">
+                            <input type="radio" name="eventType" value="income">
+                            <i data-lucide="plus-circle"></i>
+                            <span>수입</span>
+                        </label>
+                        <label class="type-tab expense">
+                            <input type="radio" name="eventType" value="expense">
+                            <i data-lucide="minus-circle"></i>
+                            <span>지출</span>
+                        </label>
+                        <label class="type-tab investment">
+                            <input type="radio" name="eventType" value="investment">
+                            <i data-lucide="piggy-bank"></i>
+                            <span>투자/저축</span>
+                        </label>
+                    </div>
+
+                    <!-- Form Inputs -->
+                    <div class="form-body">
+                        <!-- Date Picker (Auto selected to clicked date) -->
+                        <div class="form-group">
+                            <label for="event-date-input">날짜</label>
+                            <input type="date" id="event-date-input" required>
+                        </div>
+
+                        <!-- Title -->
+                        <div class="form-group">
+                            <label for="event-title-input" id="title-label">일정명 / 내역명</label>
+                            <input type="text" id="event-title-input" placeholder="예: 스타벅스 커피, 월급, 독서 모임" required>
+                        </div>
+
+                        <!-- Exercise details (only shown for schedule) -->
+                        <div class="form-group" id="exercise-fields-row" style="display: none;">
+                            <label for="event-exercise-input">운동 시간 (분) - 선택</label>
+                            <input type="number" id="event-exercise-input" placeholder="예: 60 (기록 안 하면 0분)" min="0">
+                        </div>
+
+                        <!-- Financial details (only shown for income, expense, investment) -->
+                        <div class="financial-fields" id="financial-fields-row" style="display: none;">
+                            <div class="form-group">
+                                <label for="event-amount-input">금액 (원)</label>
+                                <input type="number" id="event-amount-input" placeholder="금액을 입력하세요" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="event-category-input">카테고리</label>
+                                <select id="event-category-input">
+                                    <!-- Options filled dynamically based on selection -->
+                                </select>
+                            </div>
+                            <!-- Recurring payment checkbox -->
+                            <div class="form-group checkbox-group" id="recurring-checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="event-recurring-checkbox">
+                                    <span>매월 정기 지출(납부) 건입니다.</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Time and Memo -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="event-time-input">시간 (선택)</label>
+                                <input type="time" id="event-time-input">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="event-desc-input">상세 설명 / 메모</label>
+                            <textarea id="event-desc-input" rows="2" placeholder="간단한 메모를 작성하세요"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" id="cancel-modal-btn">취소</button>
+                        <button type="submit" class="btn btn-primary">저장하기</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>

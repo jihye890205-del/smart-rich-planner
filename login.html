@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="개인 자산 및 일정 관리를 완벽하게 지원하는 스마트 리치 플래너 로그인 서비스">
+    
+    <!-- Open Graph (KakaoTalk / Social Share Preview) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Smart Rich Planner - 개인 자산 및 일정 통합 플래너">
+    <meta property="og:description" content="달력, 일정, 가계부, 주식 및 투자를 직관적으로 관리할 수 있는 스마트 개인 자산 관리 플랫폼">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?q=80&w=600&auto=format&fit=crop">
+    <meta property="og:url" content="https://yourdomain.github.io/app/login.html">
+
+    <title>Smart Rich Planner - 로그인</title>
+    <!-- Google Fonts: Outfit & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login-wrapper">
+        <!-- Floating Theme Control -->
+        <div class="theme-control-container">
+            <button id="login-theme-toggle-btn" class="login-icon-btn" aria-label="테마 전환">
+                <i data-lucide="sun" class="sun-icon"></i>
+                <i data-lucide="moon" class="moon-icon"></i>
+            </button>
+        </div>
+
+        <!-- Glassmorphism Container -->
+        <div class="login-container">
+            <!-- Left Panel: Branding & Features -->
+            <div class="branding-panel">
+                <div class="brand-logo">
+                    <div class="logo-icon-box">
+                        <i data-lucide="trending-up"></i>
+                    </div>
+                    <h2>Smart Rich Planner</h2>
+                </div>
+                <div class="brand-content">
+                    <h3>성공적인 재테크의 동반자</h3>
+                    <p>자산 통계, 월간 스케줄러, 실시간 인기 주식 정보와 하루 감성이 담긴 다이어리까지 단 하나의 플랫폼에서 똑똑하게 관리해 보세요.</p>
+                </div>
+                <div class="brand-features">
+                    <div class="feature-item">
+                        <i data-lucide="shield-check" class="accent-color-1"></i>
+                        <span>데이터 로컬 브라우저 보안 암호화</span>
+                    </div>
+                    <div class="feature-item">
+                        <i data-lucide="bar-chart-3" class="accent-color-2"></i>
+                        <span>Chart.js 기반 직관적 투자 분석 그래프</span>
+                    </div>
+                    <div class="feature-item">
+                        <i data-lucide="sparkles" class="accent-color-3"></i>
+                        <span>AI 기반 맞춤형 자산/대출 진단 어드바이스</span>
+                    </div>
+                </div>
+                <div class="brand-footer">
+                    <span>© 2026 Smart Rich Planner Corp. All rights reserved.</span>
+                </div>
+            </div>
+
+            <!-- Right Panel: Authorization Form Forms -->
+            <div class="auth-panel">
+                <div class="auth-header">
+                    <!-- Tab Switchers -->
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" data-form="signin">로그인</button>
+                        <button class="auth-tab" data-form="signup">회원가입</button>
+                    </div>
+                </div>
+
+                <!-- 1. SIGN IN FORM -->
+                <div class="form-container active" id="signin-form-box">
+                    <div class="form-intro">
+                        <h4>환영합니다! 👋</h4>
+                        <p>소중한 나의 자산 계획을 시작해 보세요.</p>
+                    </div>
+                    <form id="signin-form">
+                        <div class="auth-group">
+                            <label for="signin-email">이메일 주소</label>
+                            <div class="auth-input-wrapper">
+                                <i data-lucide="mail"></i>
+                                <input type="email" id="signin-email" placeholder="example@domain.com" required>
+                            </div>
+                        </div>
+                        <div class="auth-group">
+                            <div class="label-row">
+                                <label for="signin-password">비밀번호</label>
+                                <button type="button" class="forgot-link" id="goto-forgot-btn">비밀번호 찾기</button>
+                            </div>
+                            <div class="auth-input-wrapper">
+                                <i data-lucide="lock"></i>
+                                <input type="password" id="signin-password" placeholder="••••••••" required>
+                            </div>
+                        </div>
+                        <div class="auth-options">
+                            <label class="remember-me">
+                                <input type="checkbox" id="remember-me-check">
+                                <span>로그인 상태 유지</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="auth-submit-btn">
+                            <span>플래너 입장하기</span>
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 2. SIGN UP FORM -->
+                <div class="form-container" id="signup-form-box">
+                    <div class="form-intro">
+                        <h4>무료 계정 생성 📈</h4>
+                        <p>몇 가지 정보만으로 나만의 재정 플래너를 활성화하세요.</p>
+                    </div>
+                    <form id="signup-form">
+                        <div class="auth-group">
+                            <label for="signup-name">이름 (닉네임)</label>
+                            <div class="auth-input-wrapper">
+                                <i data-lucide="user"></i>
+                                <input type="text" id="signup-name" placeholder="이름을 입력하세요" required>
+                            </div>
+                        </div>
+                        <div class="auth-group">
+                            <label for="signup-email">이메일 주소</label>
+                            <div class="auth-input-wrapper">
+                                <i data-lucide="mail"></i>
+                                <input type="email" id="signup-email" placeholder="example@domain.com" required>
+                            </div>
+                        </div>
+                        <div class="auth-group">
+                            <label for="signup-password">비밀번호</label>
+                            <div class="auth-input-wrapper">
+                                <i data-lucide="lock"></i>
+                                <input type="password" id="signup-password" placeholder="8자 이상 입력하세요" minlength="8" required>
+                            </div>
+                        </div>
+                        <div class="auth-group">
+                            <label for="signup-password-confirm">비밀번호 확인</label>
+                            <div class="auth-input-wrapper">
+                                <i data-lucide="lock-keyhole"></i>
+                                <input type="password" id="signup-password-confirm" placeholder="동일하게 한 번 더 입력하세요" required>
+                            </div>
+                        </div>
+                        <div class="auth-options">
+                            <label class="remember-me">
+                                <input type="checkbox" id="signup-agree-check" required>
+                                <span><a href="#" class="policy-link">개인정보 수집 및 서비스 이용약관</a>에 동의합니다.</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="auth-submit-btn signup">
+                            <span>계정 생성 완료</span>
+                            <i data-lucide="user-plus"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 3. FORGOT PASSWORD FORM -->
+                <div class="form-container" id="forgot-form-box">
+                    <div class="form-intro">
+                        <h4>비밀번호 재설정 🔑</h4>
+                        <p>가입 시 입력했던 이메일을 주시면 임시비밀번호를 안내해 드립니다.</p>
+                    </div>
+                    <form id="forgot-form">
+                        <div class="auth-group">
+                            <label for="forgot-email">이메일 주소</label>
+                            <div class="auth-input-wrapper">
+                                <i data-lucide="mail"></i>
+                                <input type="email" id="forgot-email" placeholder="example@domain.com" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="auth-submit-btn">
+                            <span>임시비밀번호 받기</span>
+                            <i data-lucide="send"></i>
+                        </button>
+                        <button type="button" class="back-to-login-btn" id="back-to-signin-btn">
+                            <i data-lucide="chevron-left"></i>
+                            <span>로그인 화면으로 돌아가기</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Divider & Social Logins -->
+                <div class="social-login-section">
+                    <div class="social-divider">
+                        <span>또는 소셜 계정으로 로그인</span>
+                    </div>
+                    <div class="social-buttons">
+                        <button type="button" class="social-btn google" title="구글 로그인">
+                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22c-.62-.63-1.03-1.39-1.19-2.63z"/>
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="social-btn apple" title="애플 로그인">
+                            <i data-lucide="brand-apple" style="width: 20px; height: 20px;"></i>
+                        </button>
+                        <button type="button" class="social-btn kakao" title="카카오 로그인">
+                            <span class="social-icon-kakao">💬</span>
+                        </button>
+                        <button type="button" class="social-btn naver" title="네이버 로그인">
+                            <span class="social-icon-naver">N</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Links -->
+    <script src="login.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
